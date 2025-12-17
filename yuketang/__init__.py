@@ -1,4 +1,4 @@
-"""Yuketang-lazi: Automated grading system for Yuketang subjective questions.
+"""yuketang-grader: Automated grading system for Yuketang subjective questions.
 
 This package provides tools for:
 - Generating grading rubrics using AI
@@ -16,7 +16,7 @@ Main modules:
 """
 
 __version__ = "1.0.0"
-__author__ = "Yuketang-lazi Contributors"
+__author__ = "hongjr03"
 
 from yuketang.config import YuketangConfig, load_config
 

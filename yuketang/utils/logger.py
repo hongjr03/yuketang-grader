@@ -1,4 +1,4 @@
-"""Logging utilities for yuketang-lazi system."""
+"""Logging utilities for yuketang-grader system."""
 
 import sys
 from datetime import datetime

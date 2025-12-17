@@ -1,4 +1,4 @@
-"""Interactive setup helpers for yuketang-lazi.
+"""Interactive setup helpers for yuketang-grader.
 
 Goal: make it easier for non-technical users to create a working config.json.
 """
@@ -112,7 +112,9 @@ def build_config_from_curl(curl_text: str) -> Dict[str, Any]:
     if cookie:
         config["COOKIE"] = cookie
 
-    csrf = parsed.headers.get("x-csrftoken") or parsed.headers.get("x-csrftoken".lower())
+    csrf = parsed.headers.get("x-csrftoken") or parsed.headers.get(
+        "x-csrftoken".lower()
+    )
     if csrf:
         config["CSRF_TOKEN"] = csrf
 
@@ -136,4 +138,3 @@ def write_config_json(path: str | Path, config: Dict[str, Any]) -> Path:
     out = Path(path).expanduser().resolve()
     atomic_write_json(out, config)
     return out
-

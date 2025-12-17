@@ -1,4 +1,4 @@
-"""Utility modules for yuketang-lazi system."""
+"""Utility modules for yuketang-grader system."""
 
 from yuketang.utils.file import (
     append_grade_record,

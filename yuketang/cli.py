@@ -1,4 +1,4 @@
-"""Command-line interface for yuketang-lazi system."""
+"""Command-line interface for yuketang-grader system."""
 
 import asyncio
 import sys
@@ -16,9 +16,9 @@ from yuketang.utils import error, header, info, success, warning
 
 
 @click.group()
-@click.version_option(version="1.0.0", prog_name="yuketang-lazi")
+@click.version_option(version="1.0.0", prog_name="yuketang-grader")
 def main():
-    """Yuketang-lazi: Automated grading system for Yuketang subjective questions.
+    """yuketang-grader: Automated grading system for Yuketang subjective questions.
 
     This tool provides three main commands:
     - rubric: Generate or view grading rubrics
@@ -69,8 +69,8 @@ def rubric(
     4. Display the rubric content
 
     Example:
-        yuketang-lazi rubric --tag v1
-        yuketang-lazi rubric --force --language English
+        yuketang-grader rubric --tag v1
+        yuketang-grader rubric --force --language English
     """
     try:
         # Load configuration
@@ -89,7 +89,7 @@ def rubric(
 
     except Exception as e:
         error(f"Rubric generation failed: {e}")
-        warning("Tip: run `yuketang-lazi setup` to create/update `config.json`.")
+        warning("Tip: run `yuketang-grader setup` to create/update `config.json`.")
         sys.exit(1)
 
 
@@ -147,7 +147,7 @@ async def _rubric_async(cfg: YuketangConfig, force: bool, language: str):
     if force or rubric_service.load_rubric(rubric_info) is None:
         if not cfg.dry_run and not cfg.openai_api_key:
             error("OPENAI_API_KEY is required to generate a rubric.")
-            warning("Tip: run `yuketang-lazi setup` to create/update `config.json`.")
+            warning("Tip: run `yuketang-grader setup` to create/update `config.json`.")
             sys.exit(1)
 
     # Generate or load rubric
@@ -221,8 +221,8 @@ def grade(
     5. Support checkpoint resume for interrupted runs
 
     Example:
-        yuketang-lazi grade --tag v1
-        yuketang-lazi grade --dry-run --concurrency 10
+        yuketang-grader grade --tag v1
+        yuketang-grader grade --dry-run --concurrency 10
     """
     try:
         # Load configuration
@@ -251,7 +251,7 @@ def grade(
 
     except Exception as e:
         error(f"Grading failed: {e}")
-        warning("Tip: run `yuketang-lazi setup` to create/update `config.json`.")
+        warning("Tip: run `yuketang-grader setup` to create/update `config.json`.")
         sys.exit(1)
 
 
@@ -422,9 +422,9 @@ def submit(
     3. Support rate limiting and retry on failure
 
     Example:
-        yuketang-lazi submit --tag v1
-        yuketang-lazi submit --dry-run
-        yuketang-lazi submit --concurrency 2 --delay 1000
+        yuketang-grader submit --tag v1
+        yuketang-grader submit --dry-run
+        yuketang-grader submit --concurrency 2 --delay 1000
     """
     try:
         # Load configuration
@@ -447,7 +447,7 @@ def submit(
 
     except Exception as e:
         error(f"Submission failed: {e}")
-        warning("Tip: run `yuketang-lazi setup` to create/update `config.json`.")
+        warning("Tip: run `yuketang-grader setup` to create/update `config.json`.")
         sys.exit(1)
 
 
@@ -587,7 +587,9 @@ def setup(output: Path, from_curl: Optional[Path], non_interactive: bool):
 
         out = write_config_json(output, config_data)
         success(f"✓ Wrote config: {out}")
-        info("Next: run `yuketang-lazi doctor` to verify, or `yuketang-lazi run` to start.")
+        info(
+            "Next: run `yuketang-grader doctor` to verify, or `yuketang-grader run` to start."
+        )
 
     except Exception as e:
         error(f"Setup failed: {e}")
@@ -658,7 +660,7 @@ def doctor(config: Optional[str], tag: Optional[str]):
 
     except Exception as e:
         error(f"Doctor check failed: {e}")
-        warning("Tip: run `yuketang-lazi setup` to create/update `config.json`.")
+        warning("Tip: run `yuketang-grader setup` to create/update `config.json`.")
         sys.exit(1)
 
 
@@ -672,9 +674,15 @@ def doctor(config: Optional[str], tag: Optional[str]):
 @click.option("--tag", "-t", type=str, help="Tag for versioning (optional)")
 @click.option("--force-rubric", is_flag=True, help="Force regenerate rubric")
 @click.option("--language", "-l", type=str, default="中文", show_default=True)
-@click.option("--dry-run", is_flag=True, help="Skip AI calls and submissions (test end-to-end)")
-@click.option("--concurrency", type=int, help="Number of concurrent grading tasks (1-32)")
-@click.option("--submit-concurrency", type=int, help="Number of concurrent submission tasks (1-8)")
+@click.option(
+    "--dry-run", is_flag=True, help="Skip AI calls and submissions (test end-to-end)"
+)
+@click.option(
+    "--concurrency", type=int, help="Number of concurrent grading tasks (1-32)"
+)
+@click.option(
+    "--submit-concurrency", type=int, help="Number of concurrent submission tasks (1-8)"
+)
 @click.option("--delay", type=int, help="Delay between submissions in milliseconds")
 @click.option("--yes", is_flag=True, help="Do not ask for confirmation")
 def run(
@@ -711,7 +719,9 @@ def run(
         print_config_summary(cfg, "grade" if not dry_run else "submit")
 
         if not yes:
-            proceed = click.confirm("Proceed with rubric → grade → submit?", default=False)
+            proceed = click.confirm(
+                "Proceed with rubric → grade → submit?", default=False
+            )
             if not proceed:
                 warning("Canceled.")
                 sys.exit(0)
@@ -724,7 +734,7 @@ def run(
 
     except Exception as e:
         error(f"Run failed: {e}")
-        warning("Tip: run `yuketang-lazi doctor` to verify IDs/cookie connectivity.")
+        warning("Tip: run `yuketang-grader doctor` to verify IDs/cookie connectivity.")
         sys.exit(1)
 
 
@@ -733,7 +743,7 @@ def help():
     """Show detailed help information."""
 
     help_text = """
-Yuketang-lazi: Automated Grading System
+yuketang-grader: Automated Grading System
 ========================================
 
 This tool automates the grading of Yuketang subjective questions using AI.
@@ -772,25 +782,25 @@ Optional:
 EXAMPLES:
 ---------
 1. Generate rubric:
-   $ yuketang-lazi rubric
+   $ yuketang-grader rubric
 
 2. Grade submissions:
-   $ yuketang-lazi grade --concurrency 10
+   $ yuketang-grader grade --concurrency 10
 
 3. Submit grades:
-   $ yuketang-lazi submit --delay 1000
+   $ yuketang-grader submit --delay 1000
 
 4. Complete workflow:
-   $ yuketang-lazi rubric --tag v1
-   $ yuketang-lazi grade --tag v1
-   $ yuketang-lazi submit --tag v1
+   $ yuketang-grader rubric --tag v1
+   $ yuketang-grader grade --tag v1
+   $ yuketang-grader submit --tag v1
 
 DATA FILES:
 -----------
 Rubrics: data/rubrics/rubric.c{classroom}.ex{exercise}.subj{subjective}[.tag].txt
 Grades:  data/grades/grades.c{classroom}.ex{exercise}.subj{subjective}[.tag].json
 
-For more information, visit: https://github.com/yourusername/yuketang-lazi
+For more information, visit: https://github.com/yourusername/yuketang-grader
 """
 
     print(help_text)

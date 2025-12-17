@@ -1,4 +1,4 @@
-"""Data models for yuketang-lazi system."""
+"""Data models for yuketang-grader system."""
 
 from yuketang.models.types import (
     AIGradingResponse,

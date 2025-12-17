@@ -1,4 +1,4 @@
-"""Service layer for yuketang-lazi system."""
+"""Service layer for yuketang-grader system."""
 
 from yuketang.services.grading import GradingService
 from yuketang.services.rubric import RubricService

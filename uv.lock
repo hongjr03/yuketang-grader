@@ -550,7 +550,7 @@ wheels = [
 ]
 
 [[package]]
-name = "yuketang-lazi"
+name = "yuketang-grader"
 version = "1.0.0"
 source = { editable = "." }
 dependencies = [

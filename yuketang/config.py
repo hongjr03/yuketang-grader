@@ -1,4 +1,4 @@
-"""Configuration management for yuketang-lazi system.
+"""Configuration management for yuketang-grader system.
 
 Supports loading configuration from:
 1. Environment variables
@@ -15,7 +15,7 @@ from pydantic_settings import BaseSettings, SettingsConfigDict
 
 
 class YuketangConfig(BaseSettings):
-    """Configuration for yuketang-lazi system."""
+    """Configuration for yuketang-grader system."""
 
     model_config = SettingsConfigDict(
         env_file=".env",

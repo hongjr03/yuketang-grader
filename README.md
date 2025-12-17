@@ -1,8 +1,8 @@
-# yuketang-lazi
+# yuketang-grader
 
 **Automated grading system for Yuketang subjective questions using AI**
 
-`yuketang-lazi` is a comprehensive tool that automates the process of grading subjective questions on the Yuketang (雨课堂) platform. It uses AI to generate grading rubrics, evaluate student submissions, and submit grades back to the platform.
+`yuketang-grader` is a comprehensive tool that automates the process of grading subjective questions on the Yuketang (雨课堂) platform. It uses AI to generate grading rubrics, evaluate student submissions, and submit grades back to the platform.
 
 ## Features
 
@@ -26,8 +26,8 @@
 
 ```bash
 # Clone the repository
-git clone https://github.com/yourusername/yuketang-lazi.git
-cd yuketang-lazi
+git clone https://github.com/yourusername/yuketang-grader.git
+cd yuketang-grader
 
 # Install dependencies
 pip install -e .
@@ -118,29 +118,29 @@ If this is for teachers who don’t want to deal with lots of IDs/CLI options, u
 
 ```bash
 # 0) Create or update config.json (interactive)
-yuketang-lazi setup
+yuketang-grader setup
 
 # Optional: If you have a browser "Copy as cURL" snippet saved to a file:
-# yuketang-lazi setup --from-curl curl.txt
+# yuketang-grader setup --from-curl curl.txt
 
 # 1) Verify cookie/IDs connectivity
-yuketang-lazi doctor
+yuketang-grader doctor
 
 # 2) Run the full workflow (rubric → grade → submit)
-yuketang-lazi run
+yuketang-grader run
 ```
 
 ### Complete Workflow
 
 ```bash
 # 1. Generate or view rubric
-yuketang-lazi rubric
+yuketang-grader rubric
 
 # 2. Grade all submissions
-yuketang-lazi grade
+yuketang-grader grade
 
 # 3. Submit grades to Yuketang
-yuketang-lazi submit
+yuketang-grader submit
 ```
 
 ### Command: `rubric`
@@ -149,19 +149,19 @@ Generate or view grading rubric for a subjective question.
 
 ```bash
 # Basic usage
-yuketang-lazi rubric
+yuketang-grader rubric
 
 # With custom tag
-yuketang-lazi rubric --tag v1
+yuketang-grader rubric --tag v1
 
 # Force regenerate rubric
-yuketang-lazi rubric --force
+yuketang-grader rubric --force
 
 # Generate in English
-yuketang-lazi rubric --language English
+yuketang-grader rubric --language English
 
 # Use custom config file
-yuketang-lazi rubric --config my-config.json
+yuketang-grader rubric --config my-config.json
 ```
 
 **Options:**
@@ -176,19 +176,19 @@ Grade student submissions using AI.
 
 ```bash
 # Basic usage
-yuketang-lazi grade
+yuketang-grader grade
 
 # With custom tag
-yuketang-lazi grade --tag v1
+yuketang-grader grade --tag v1
 
 # Dry run (no actual AI calls)
-yuketang-lazi grade --dry-run
+yuketang-grader grade --dry-run
 
 # High concurrency
-yuketang-lazi grade --concurrency 10
+yuketang-grader grade --concurrency 10
 
 # Combined options
-yuketang-lazi grade --tag v1 --concurrency 8
+yuketang-grader grade --tag v1 --concurrency 8
 ```
 
 **Options:**
@@ -212,19 +212,19 @@ Submit grades to Yuketang.
 
 ```bash
 # Basic usage
-yuketang-lazi submit
+yuketang-grader submit
 
 # With custom tag
-yuketang-lazi submit --tag v1
+yuketang-grader submit --tag v1
 
 # Dry run (no actual submission)
-yuketang-lazi submit --dry-run
+yuketang-grader submit --dry-run
 
 # Conservative rate limiting
-yuketang-lazi submit --concurrency 1 --delay 1000
+yuketang-grader submit --concurrency 1 --delay 1000
 
 # Combined options
-yuketang-lazi submit --tag v1 --concurrency 2 --delay 500
+yuketang-grader submit --tag v1 --concurrency 2 --delay 500
 ```
 
 **Options:**
@@ -246,7 +246,7 @@ yuketang-lazi submit --tag v1 --concurrency 2 --delay 500
 Show detailed help information.
 
 ```bash
-yuketang-lazi help
+yuketang-grader help
 ```
 
 ## Data Files
@@ -300,19 +300,19 @@ Tags allow you to maintain multiple versions of rubrics and grades:
 
 ```bash
 # Create rubric for version 1
-yuketang-lazi rubric --tag v1
+yuketang-grader rubric --tag v1
 
 # Grade with version 1
-yuketang-lazi grade --tag v1
+yuketang-grader grade --tag v1
 
 # Submit version 1 grades
-yuketang-lazi submit --tag v1
+yuketang-grader submit --tag v1
 
 # Create alternative rubric
-yuketang-lazi rubric --tag strict --force
+yuketang-grader rubric --tag strict --force
 
 # Grade with strict rubric
-yuketang-lazi grade --tag strict
+yuketang-grader grade --tag strict
 ```
 
 ### Checkpoint Resume
@@ -321,11 +321,11 @@ If grading is interrupted, simply run the command again:
 
 ```bash
 # Start grading
-yuketang-lazi grade --tag v1
+yuketang-grader grade --tag v1
 # ... process interrupted at 50/100 students ...
 
 # Resume from checkpoint
-yuketang-lazi grade --tag v1
+yuketang-grader grade --tag v1
 # ✓ Will skip the first 50 already-graded students
 ```
 
@@ -335,13 +335,13 @@ Test your configuration without making actual API calls:
 
 ```bash
 # Test rubric generation (needs API key)
-yuketang-lazi rubric --dry-run  # Not applicable for rubric
+yuketang-grader rubric --dry-run  # Not applicable for rubric
 
 # Test grading workflow
-yuketang-lazi grade --dry-run
+yuketang-grader grade --dry-run
 
 # Test submission workflow
-yuketang-lazi submit --dry-run
+yuketang-grader submit --dry-run
 ```
 
 ### Using OpenRouter or Alternative APIs
@@ -360,14 +360,14 @@ yuketang-lazi submit --dry-run
 
 ```bash
 # Fast grading (high concurrency)
-yuketang-lazi grade --concurrency 20
+yuketang-grader grade --concurrency 20
 
 # Slow, careful submission
-yuketang-lazi submit --concurrency 1 --delay 2000
+yuketang-grader submit --concurrency 1 --delay 2000
 
 # Balanced approach
-yuketang-lazi grade --concurrency 10
-yuketang-lazi submit --concurrency 2 --delay 1000
+yuketang-grader grade --concurrency 10
+yuketang-grader submit --concurrency 2 --delay 1000
 ```
 
 ## API Reference
@@ -422,7 +422,7 @@ Check that your IDs are correct and you have permission to access the exercise.
 
 Reduce concurrency:
 ```bash
-yuketang-lazi grade --concurrency 3
+yuketang-grader grade --concurrency 3
 ```
 
 ### "PDF parsing failed"
@@ -453,8 +453,8 @@ Contributions are welcome! Please feel free to submit issues or pull requests.
 
 ```bash
 # Clone repository
-git clone https://github.com/yourusername/yuketang-lazi.git
-cd yuketang-lazi
+git clone https://github.com/yourusername/yuketang-grader.git
+cd yuketang-grader
 
 # Install in development mode
 pip install -e ".[dev]"

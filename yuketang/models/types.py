@@ -1,4 +1,4 @@
-"""Data models for yuketang-lazi system."""
+"""Data models for yuketang-grader system."""
 
 from dataclasses import dataclass, field
 from datetime import datetime

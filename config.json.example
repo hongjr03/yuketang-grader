@@ -1,0 +1,23 @@
+{
+  "CLASSROOM_ID": "123456",
+  "EXERCISE_ID": "789012",
+  "SKU_ID": "345678",
+  "SUBJECTIVE_ID": "901234",
+  "UNIVERSITY_ID": "3517",
+  "YUKETANG_BASE_URL": "https://oucbk.yuketang.cn",
+  "COOKIE": "your_cookie_string_here",
+  "CSRF_TOKEN": "your_csrf_token_here_or_leave_empty_to_auto_extract",
+  "OPENAI_API_KEY": "your_openai_api_key_here",
+  "OPENAI_API_URL": "https://api.openai.com/v1/chat/completions",
+  "OPENAI_MODEL": "gpt-4o",
+  "OPENAI_HTTP_REFERER": "",
+  "OPENAI_X_TITLE": "",
+  "CONCURRENCY": 5,
+  "SUBMIT_CONCURRENCY": 1,
+  "SUBMIT_DELAY_MS": 500,
+  "DRY_RUN": false,
+  "DATA_DIR": "data",
+  "RUBRICS_DIR": "",
+  "GRADES_DIR": "",
+  "TAG": ""
+}
